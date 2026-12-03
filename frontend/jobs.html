@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs | CareerBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CareerBridge</a>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1 class="section-title">Available Jobs</h1>
+
+        <div class="filter-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search job title or company"
+            >
+
+            <input
+                type="text"
+                id="locationInput"
+                placeholder="Search location"
+            >
+        </div>
+
+        <div id="opportunityMessage"></div>
+
+        <div id="opportunityList" class="grid"></div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CareerBridge</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/student.js"></script>
+
+</body>
+</html>

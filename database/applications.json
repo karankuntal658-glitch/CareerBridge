@@ -1,0 +1,27 @@
+[
+  {
+    "id": "app-1795665520354-999",
+    "createdAt": "2026-11-26T03:58:40.354Z",
+    "studentId": "use-1795665331651-365",
+    "studentName": "Karan Kuntal",
+    "opportunityId": "job-103",
+    "opportunityType": "job",
+    "opportunityTitle": "Data Analyst",
+    "company": "DataPoint",
+    "recruiterId": "recruiter-1",
+    "status": "Withdrawn",
+    "updatedAt": "2026-11-26T16:54:35.159Z"
+  },
+  {
+    "id": "app-1795665534966-515",
+    "createdAt": "2026-11-26T03:58:54.966Z",
+    "studentId": "use-1795665331651-365",
+    "studentName": "Karan Kuntal",
+    "opportunityId": "internship-103",
+    "opportunityType": "internship",
+    "opportunityTitle": "Data Science Intern",
+    "company": "DataPoint",
+    "recruiterId": "recruiter-1",
+    "status": "Applied"
+  }
+]

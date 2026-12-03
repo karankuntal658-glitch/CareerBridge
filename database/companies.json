@@ -1,0 +1,23 @@
+[
+  {
+    "id": "company-101",
+    "name": "TechNova",
+    "location": "Delhi",
+    "description": "Software development company",
+    "website": "https://example.com"
+  },
+  {
+    "id": "company-102",
+    "name": "WebWorks",
+    "location": "Noida",
+    "description": "Web design and development company",
+    "website": "https://example.com"
+  },
+  {
+    "id": "company-103",
+    "name": "DataPoint",
+    "location": "Gurgaon",
+    "description": "Data analytics company",
+    "website": "https://example.com"
+  }
+]

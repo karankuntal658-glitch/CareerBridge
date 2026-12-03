@@ -1,0 +1,48 @@
+[
+  {
+    "id": "internship-101",
+    "title": "Web Development Intern",
+    "company": "TechNova",
+    "location": "Remote",
+    "salary": "10000/month",
+    "description": "Learn frontend and backend development.",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  },
+  {
+    "id": "internship-102",
+    "title": "Java Intern",
+    "company": "WebWorks",
+    "location": "Noida",
+    "salary": "8000/month",
+    "description": "Work on Java application development.",
+    "skills": [
+      "Java",
+      "OOP"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  },
+  {
+    "id": "internship-103",
+    "title": "Data Science Intern",
+    "company": "DataPoint",
+    "location": "Remote",
+    "salary": "12000/month",
+    "description": "Work with data analysis and Python.",
+    "skills": [
+      "Python",
+      "Pandas"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  }
+]

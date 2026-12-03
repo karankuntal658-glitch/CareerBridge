@@ -1,0 +1,50 @@
+[
+  {
+    "id": "job-101",
+    "title": "Java Developer",
+    "company": "TechNova",
+    "location": "Delhi",
+    "salary": "5 LPA",
+    "description": "Java backend development position.",
+    "skills": [
+      "Java",
+      "SQL",
+      "Spring"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  },
+  {
+    "id": "job-102",
+    "title": "Frontend Developer",
+    "company": "WebWorks",
+    "location": "Noida",
+    "salary": "4 LPA",
+    "description": "Develop modern responsive websites.",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  },
+  {
+    "id": "job-103",
+    "title": "Data Analyst",
+    "company": "DataPoint",
+    "location": "Gurgaon",
+    "salary": "6 LPA",
+    "description": "Analyze data and prepare reports.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Excel"
+    ],
+    "recruiterId": "recruiter-1",
+    "recruiterName": "Priya Verma",
+    "active": true
+  }
+]

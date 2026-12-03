@@ -1,0 +1,45 @@
+[
+  {
+    "id": "student-1",
+    "name": "Rahul Sharma",
+    "email": "student@careerbridge.com",
+    "password": "$2a$10$KaOVqqXE77GzAfzCp85DM.RO8fxSzN.XtLfdbKRQl.aAExgXbl.XK",
+    "role": "student",
+    "active": true,
+    "updatedAt": "2026-11-26T18:22:03.845Z"
+  },
+  {
+    "id": "recruiter-1",
+    "name": "Priya Verma",
+    "email": "recruiter@careerbridge.com",
+    "password": "$2a$10$NWwieyVJ/zoNY/DrLPxuq.c7WBKOAcDDfOlO57wkAA8o1GJF1znry",
+    "role": "recruiter",
+    "active": true
+  },
+  {
+    "id": "admin-1",
+    "name": "CareerBridge Admin",
+    "email": "admin@careerbridge.com",
+    "password": "$2a$10$JSmxVz6P/fehjgm7T0SLmuyGZaDr7nkHcHybVVJLxlAUAtfKAVnAC",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "id": "use-1795665331651-365",
+    "createdAt": "2026-11-26T03:55:31.651Z",
+    "name": "Karan Kuntal",
+    "email": "karan111@gmail.com",
+    "password": "$2a$10$bmUfcbD2coDkEhT3sVUadu2yla6XEsoTVXojbWAoKu6IgGkBpRNpS",
+    "role": "student",
+    "active": true
+  },
+  {
+    "id": "use-1795711359079-721",
+    "createdAt": "2026-11-26T16:42:39.083Z",
+    "name": "karank",
+    "email": "karan222@gmail.com",
+    "password": "$2a$10$hrJTt6SuKJDfcEWMGJH1zeWEkSb6K2OTsdSjPUHGLd6QMidn34Xw.",
+    "role": "recruiter",
+    "active": true
+  }
+]

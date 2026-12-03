@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CareerBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">CareerBridge</a>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li>
+                    <button class="btn btn-danger" id="logoutButton">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard-header">
+            <h1 id="welcomeMessage">Welcome</h1>
+            <p id="roleMessage"></p>
+        </section>
+
+        <div id="dashboardMessage"></div>
+
+        <section id="studentDashboard" class="hidden">
+
+            <h2 class="section-title">Available Opportunities</h2>
+
+            <div id="studentOpportunityList" class="grid"></div>
+
+            <h2 class="section-title" style="margin-top: 35px;">
+                My Applications
+            </h2>
+
+            <div id="studentApplications"></div>
+
+        </section>
+
+        <section id="recruiterDashboard" class="hidden">
+
+            <h2 class="section-title">Create Opportunity</h2>
+
+            <form class="card" id="opportunityForm">
+
+                <div class="grid">
+
+                    <div class="form-group">
+                        <label for="opportunityType">Type</label>
+
+                        <select id="opportunityType" required>
+                            <option value="job">Job</option>
+                            <option value="internship">Internship</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunityTitle">Title</label>
+
+                        <input
+                            type="text"
+                            id="opportunityTitle"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunityCompany">Company</label>
+
+                        <input
+                            type="text"
+                            id="opportunityCompany"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunityLocation">Location</label>
+
+                        <input
+                            type="text"
+                            id="opportunityLocation"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunitySalary">Salary/Stipend</label>
+
+                        <input
+                            type="text"
+                            id="opportunitySalary"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunitySkills">Skills</label>
+
+                        <input
+                            type="text"
+                            id="opportunitySkills"
+                            placeholder="Java, SQL, HTML"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="opportunityDescription">Description</label>
+
+                    <textarea
+                        id="opportunityDescription"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Post Opportunity
+                </button>
+
+            </form>
+
+            <h2 class="section-title" style="margin-top: 35px;">
+                My Opportunities
+            </h2>
+
+            <div id="recruiterOpportunities" class="grid"></div>
+
+            <h2 class="section-title" style="margin-top: 35px;">
+                Applicants
+            </h2>
+
+            <div id="recruiterApplications"></div>
+
+        </section>
+
+        <section id="adminDashboard" class="hidden">
+
+            <div id="dashboardContent"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CareerBridge</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/recruiter.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

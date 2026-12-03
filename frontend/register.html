@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | CareerBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Career<span>Bridge</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+
+      <span class="eyebrow">GET STARTED</span>
+      <h1>Create account</h1>
+      <p>Join as a student or recruiter.</p>
+
+      <form id="registerForm">
+
+        <label>Full name
+          <input
+            id="name"
+            type="text"
+            required
+            pattern="[A-Za-z ]{2,}"
+            title="Use letters and spaces only"
+            placeholder="Your name"
+          >
+        </label>
+
+        <label>Gmail address
+          <input
+            id="email"
+            type="email"
+            required
+            pattern="[A-Za-z0-9._%+-]+@gmail\.com"
+            title="Enter an email address ending in @gmail.com"
+            maxlength="254"
+            placeholder="you@gmail.com"
+          >
+        </label>
+
+        <label>Account type
+          <select id="role" required>
+            <option value="student">Student</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </label>
+
+        <label id="companyLabel" class="hidden">Company name
+          <input id="company" type="text" placeholder="Company">
+        </label>
+
+        <label>Password
+          <input
+            id="password"
+            type="password"
+            minlength="8"
+            required
+            placeholder="At least 8 characters"
+          >
+        </label>
+
+        <label>Confirm password
+          <input
+            id="confirmPassword"
+            type="password"
+            required
+            placeholder="Repeat password"
+          >
+        </label>
+
+        <button class="btn full" type="submit">Create account</button>
+
+        <div id="formMessage" class="message" role="status"></div>
+
+      </form>
+
+      <p class="auth-bottom">
+        Already registered?
+        <a href="login.html">Login</a>
+      </p>
+
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+
+  <script>
+    const registerForm = document.getElementById('registerForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const roleInput = document.getElementById('role');
+    const companyInput = document.getElementById('company');
+    const companyLabel = document.getElementById('companyLabel');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const formMessage = document.getElementById('formMessage');
+
+    roleInput.addEventListener('change', () => {
+      companyLabel.classList.toggle(
+        'hidden',
+        roleInput.value !== 'recruiter'
+      );
+
+      companyInput.required = roleInput.value === 'recruiter';
+    });
+
+    registerForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      formMessage.textContent = '';
+
+      if (!emailInput.value.trim().toLowerCase().endsWith('@gmail.com')) {
+        formMessage.textContent =
+          'Please use a Gmail address ending with @gmail.com.';
+
+        formMessage.className = 'message error';
+        return;
+      }
+
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        formMessage.textContent = 'Passwords do not match.';
+        formMessage.className = 'message error';
+        return;
+      }
+
+      try {
+        const data = await CB.api('/auth/register', {
+          method: 'POST',
+          body: {
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim().toLowerCase(),
+            password: passwordInput.value,
+            role: roleInput.value,
+            company: companyInput.value.trim()
+          }
+        });
+
+        formMessage.textContent = data.message;
+        formMessage.className = 'message success';
+
+        registerForm.reset();
+        companyLabel.classList.add('hidden');
+        companyInput.required = false;
+
+      } catch (error) {
+        formMessage.textContent = error.message;
+        formMessage.className = 'message error';
+      }
+    });
+  </script>
+
+</body>
+</html>

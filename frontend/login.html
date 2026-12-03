@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | CareerBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Career<span>Bridge</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Login to CareerBridge</h1>
+      <p>Choose your role and sign in to access your dashboard.</p>
+
+      <form id="loginForm">
+
+        <label>Login as
+          <select id="role" required>
+            <option value="">Select role</option>
+            <option value="student">Student</option>
+            <option value="recruiter">Recruiter</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+
+        <label>Email
+          <input type="email" id="email" required placeholder="you@example.com">
+        </label>
+
+        <label>Password
+          <input type="password" id="password" required placeholder="Your password">
+        </label>
+
+        <button class="btn full" type="submit">Login</button>
+
+        <div id="formMessage" class="message"></div>
+
+      </form>
+
+      <p class="auth-bottom">
+        New here?
+        <a href="register.html">Create an account</a>
+      </p>
+
+      <div class="demo-box">
+        <b>Demo accounts</b><br>
+        Student: student@careerbridge.com / Student@123<br>
+        Recruiter: recruiter@careerbridge.com / Recruiter@123<br>
+        Admin: admin@careerbridge.com / Admin@123
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const roleInput = document.getElementById('role');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const formMessage = document.getElementById('formMessage');
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      formMessage.textContent = '';
+      formMessage.className = 'message';
+
+      try {
+        const data = await CB.api('/auth/login', {
+          method: 'POST',
+          body: {
+            role: roleInput.value,
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+          }
+        });
+
+        CB.saveSession(data);
+
+        formMessage.textContent = data.message;
+        formMessage.className = 'message success';
+
+        setTimeout(() => {
+          location.href = 'dashboard.html';
+        }, 300);
+
+      } catch (error) {
+        formMessage.textContent = error.message;
+        formMessage.className = 'message error';
+      }
+    });
+  </script>
+
+</body>
+</html>
